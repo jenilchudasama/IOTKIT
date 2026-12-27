@@ -5,7 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_colors.dart';
 
-/// Logo mark: a sensor node. Four dots around one lit core, on the sunrise gradient.
+/// IOT KIT mark: a K drawn as copper PCB traces, with solder pads at the joints.
+/// Ink-green tile, flat colour, no gradient. Readable at 48 px.
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 64});
 
@@ -13,46 +14,58 @@ class BrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        gradient: AppGradients.sunrise,
-        borderRadius: BorderRadius.circular(size * 0.3),
-        boxShadow: [
-          BoxShadow(color: AppColors.coral.withValues(alpha: 0.35), blurRadius: 24, offset: const Offset(0, 10)),
-        ],
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.22),
+      child: Image.asset(
+        'assets/brand/logo.jpeg',
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.medium,
+        cacheWidth: (size * 3).round(),
       ),
-      child: CustomPaint(painter: _NodePainter()),
     );
   }
 }
 
-class _NodePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.width * 0.3;
-    final line = Paint()
-      ..color = Colors.white.withValues(alpha: 0.7)
-      ..strokeWidth = size.width * 0.04
-      ..strokeCap = StrokeCap.round;
-    final dot = Paint()..color = Colors.white;
-    for (var i = 0; i < 4; i++) {
-      final a = -math.pi / 2 + i * math.pi / 2;
-      final p = c + Offset(math.cos(a), math.sin(a)) * r;
-      canvas.drawLine(c, p, line);
-      canvas.drawCircle(p, size.width * 0.07, dot);
-    }
-    canvas.drawCircle(c, size.width * 0.12, dot);
-    canvas.drawCircle(c, size.width * 0.2, Paint()
-      ..color = Colors.white.withValues(alpha: 0.5)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * 0.03);
-  }
+/// Mark next to the wordmark and tagline. Used on splash and sign-in.
+class IotKitLockup extends StatelessWidget {
+  const IotKitLockup({super.key, this.markSize = 56});
+
+  final double markSize;
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        BrandMark(size: markSize),
+        SizedBox(width: markSize * 0.3),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'IOT KIT',
+              style: GoogleFonts.bricolageGrotesque(
+                fontSize: markSize * 0.42,
+                fontWeight: FontWeight.w800,
+                letterSpacing: markSize * 0.02,
+                height: 1,
+                color: theme.colorScheme.onSurface,
+              ),
+            ),
+            SizedBox(height: markSize * 0.12),
+            Text(
+              'Learn. Build. Innovate.',
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 /// Faint dot grid behind auth screens. Drawn once; costs nothing per frame.
@@ -136,7 +149,7 @@ class Wordmark extends StatelessWidget {
     final theme = Theme.of(context);
     return Text(
       'IOT KIT',
-      style: GoogleFonts.sora(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2.4, color: theme.colorScheme.onSurface),
+      style: GoogleFonts.bricolageGrotesque(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2.4, color: theme.colorScheme.onSurface),
     );
   }
 }

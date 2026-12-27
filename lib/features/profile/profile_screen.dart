@@ -86,7 +86,7 @@ class ProfileScreen extends ConsumerWidget {
                     _Quick(Icons.inventory_2_outlined, 'Orders', '${orders.length}', () => context.go('/orders')),
                     _Quick(Icons.local_shipping_outlined, 'Track', '', () => context.push('/track')),
                     _Quick(Icons.shopping_bag_outlined, 'Cart', '$cartCount', () => context.go('/cart')),
-                    _Quick(Icons.favorite_border, 'Wishlist', '${wishlist.length}', () => context.go('/')),
+                    _Quick(Icons.favorite_border, 'Wishlist', '${wishlist.length}', () => context.push('/wishlist')),
                   ],
                 ),
               ),

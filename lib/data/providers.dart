@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -91,4 +92,12 @@ final notificationsProvider = StreamProvider<List<AppNotification>>((ref) {
   final uid = ref.watch(authUserIdProvider).asData?.value;
   if (uid == null) return Stream.value(const <AppNotification>[]);
   return ref.watch(orderRepositoryProvider).watchNotifications();
+});
+
+/// Wishlist changes shown before the server confirms them. Cleared when the
+/// server answers, or when the request fails or times out.
+final wishlistOverridesProvider = Provider<ValueNotifier<Map<String, bool>>>((ref) {
+  final notifier = ValueNotifier<Map<String, bool>>({});
+  ref.onDispose(notifier.dispose);
+  return notifier;
 });

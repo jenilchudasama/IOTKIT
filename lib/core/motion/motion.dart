@@ -56,3 +56,23 @@ class _FadeSlideInState extends State<FadeSlideIn> {
     );
   }
 }
+
+/// Page transition: short fade. Off when the system asks for reduced motion.
+class QuietFadeTransitionsBuilder extends PageTransitionsBuilder {
+  const QuietFadeTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return FadeTransition(
+      opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+      child: child,
+    );
+  }
+}

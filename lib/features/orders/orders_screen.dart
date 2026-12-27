@@ -61,9 +61,14 @@ class OrdersScreen extends ConsumerWidget {
         bottom: false,
         child: ContentWidth(
           child: async.isLoading && orders.isEmpty
-              ? const LoadingView()
+              ? const ListSkeleton()
               : orders.isEmpty
-                  ? const EmptyView(title: 'No orders yet', body: 'Orders you place appear here and update live.')
+                  ? EmptyView(
+                      title: 'No orders yet',
+                      body: 'Orders you place appear here and update live.',
+                      actionLabel: 'Browse kits',
+                      onAction: () => context.go('/'),
+                    )
                   : ListView.separated(
                       padding: const EdgeInsets.all(16),
                       itemCount: orders.length,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../motion/motion.dart';
 import 'app_colors.dart';
 
 class AppTheme {
@@ -50,11 +51,11 @@ class AppTheme {
       outlineVariant: divider,
     );
 
-    // Sora for headings (geometric, distinctive), Manrope for reading text.
+    // Bricolage Grotesque for display, Instrument Sans for reading text.
     TextStyle body(double size, FontWeight weight, {double height = 1.45}) =>
-        GoogleFonts.manrope(fontSize: size, fontWeight: weight, color: text, height: height);
+        GoogleFonts.instrumentSans(fontSize: size, fontWeight: weight, color: text, height: height);
     TextStyle heading(double size, FontWeight weight) =>
-        GoogleFonts.sora(fontSize: size, fontWeight: weight, color: text, height: 1.2);
+        GoogleFonts.bricolageGrotesque(fontSize: size, fontWeight: weight, color: text, height: 1.15, letterSpacing: -0.3);
 
     final textTheme = TextTheme(
       headlineMedium: heading(26, FontWeight.w700),
@@ -130,7 +131,8 @@ class AppTheme {
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+          TargetPlatform.android: QuietFadeTransitionsBuilder(),
+          TargetPlatform.iOS: QuietFadeTransitionsBuilder(),
         },
       ),
     );

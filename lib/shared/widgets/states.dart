@@ -1,5 +1,109 @@
 import 'package:flutter/material.dart';
 
+/// Pulsing placeholder block. Holds still when reduced motion is on.
+class SkeletonBox extends StatefulWidget {
+  const SkeletonBox({super.key, this.width, this.height, this.radius = 12});
+
+  final double? width;
+  final double? height;
+  final double radius;
+
+  @override
+  State<SkeletonBox> createState() => _SkeletonBoxState();
+}
+
+class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+  bool _still = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = MediaQuery.disableAnimationsOf(context);
+    if (_still) {
+      _pulse.stop();
+    } else if (!_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context).colorScheme.onSurface;
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, _) => Container(
+        width: widget.width,
+        height: widget.height,
+        decoration: BoxDecoration(
+          color: base.withValues(alpha: _still ? 0.08 : 0.05 + 0.07 * _pulse.value),
+          borderRadius: BorderRadius.circular(widget.radius),
+        ),
+      ),
+    );
+  }
+}
+
+/// Same shape as ProductCard, so the grid does not jump when data arrives.
+class ProductCardSkeleton extends StatelessWidget {
+  const ProductCardSkeleton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AspectRatio(aspectRatio: 1, child: SizedBox.expand(child: SkeletonBox(radius: 0))),
+          const Expanded(
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SkeletonBox(width: 60, height: 10),
+                  SizedBox(height: 8),
+                  SkeletonBox(height: 14),
+                  SizedBox(height: 6),
+                  SkeletonBox(width: 110, height: 14),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Stack of row placeholders for cart and orders.
+class ListSkeleton extends StatelessWidget {
+  const ListSkeleton({super.key, this.count = 4});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      padding: const EdgeInsets.all(16),
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: count,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      itemBuilder: (_, _) => const SkeletonBox(height: 96, radius: 16),
+    );
+  }
+}
+
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
 
@@ -33,11 +137,14 @@ class ErrorView extends StatelessWidget {
   }
 }
 
+/// Says what belongs here, and offers one button to start.
 class EmptyView extends StatelessWidget {
-  const EmptyView({super.key, required this.title, this.body});
+  const EmptyView({super.key, required this.title, this.body, this.actionLabel, this.onAction});
 
   final String title;
   final String? body;
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +159,10 @@ class EmptyView extends StatelessWidget {
             if (body != null) ...[
               const SizedBox(height: 8),
               Text(body!, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+            ],
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: 20),
+              FilledButton(onPressed: onAction, child: Text(actionLabel!)),
             ],
           ],
         ),

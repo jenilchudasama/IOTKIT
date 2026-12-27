@@ -48,9 +48,14 @@ class CartScreen extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: rowsAsync.isLoading && lines.isEmpty
-            ? const LoadingView()
+            ? const ListSkeleton()
             : lines.isEmpty
-                ? const EmptyView(title: 'Your cart is empty', body: 'Add a kit from the shop to get started.')
+                ? EmptyView(
+                    title: 'Your cart is empty',
+                    body: 'Add a kit from the shop to get started.',
+                    actionLabel: 'Browse kits',
+                    onAction: () => context.go('/'),
+                  )
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                     itemCount: lines.length,

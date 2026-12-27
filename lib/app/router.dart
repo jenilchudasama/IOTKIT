@@ -5,6 +5,7 @@ import '../data/providers.dart';
 import '../features/admin/admin_banners_screen.dart';
 import '../features/admin/admin_invoice_screen.dart';
 import '../features/notifications/notifications_screen.dart';
+import '../features/wishlist/wishlist_screen.dart';
 import '../features/admin/admin_returns_screen.dart';
 import '../features/policies/policies_screen.dart';
 import '../features/auth/verify_screen.dart';
@@ -100,6 +101,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => AdminInvoiceScreen(orderId: state.pathParameters['id']!),
       ),
       GoRoute(path: '/notifications', builder: (context, state) => const NotificationsScreen()),
+      GoRoute(path: '/wishlist', builder: (context, state) => const WishlistScreen()),
     ],
   );
 });

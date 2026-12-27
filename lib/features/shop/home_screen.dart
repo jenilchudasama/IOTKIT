@@ -45,6 +45,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         .toList();
     final settings = ref.watch(settingsProvider).asData?.value ?? StoreSettings.defaults;
     final visible = products.where(_matches).toList();
+    final loading = productsAsync.isLoading && products.isEmpty;
     final theme = Theme.of(context);
 
     return SafeArea(
@@ -103,7 +104,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
-                        label: Text(c.name),
+                        label: Text(sentenceCase(c.name)),
                         selected: _categoryId == c.id,
                         onSelected: (_) => setState(() => _categoryId = c.id),
                       ),
@@ -112,9 +113,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ),
           ),
-          if (productsAsync.isLoading && products.isEmpty)
-            const SliverFillRemaining(hasScrollBody: false, child: SizedBox(height: 300, child: LoadingView()))
-          else if (productsAsync.hasError && products.isEmpty)
+          if (productsAsync.hasError && products.isEmpty)
             SliverFillRemaining(
               hasScrollBody: false,
               child: ErrorView(
@@ -122,7 +121,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 onRetry: () => ref.invalidate(productsProvider),
               ),
             )
-          else if (visible.isEmpty)
+          else if (visible.isEmpty && !loading)
             const SliverFillRemaining(
               hasScrollBody: false,
               child: EmptyView(title: 'No products found', body: 'Try another search or category.'),
@@ -146,8 +145,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       crossAxisSpacing: gap,
                     ),
                     delegate: SliverChildBuilderDelegate(
-                      (context, i) => FadeSlideIn(index: i, child: ProductCard(product: visible[i])),
-                      childCount: visible.length,
+                      (context, i) => loading
+                          ? const ProductCardSkeleton()
+                          : FadeSlideIn(index: i, child: ProductCard(product: visible[i])),
+                      childCount: loading ? 6 : visible.length,
                     ),
                   );
                 },

@@ -80,16 +80,15 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          IconButton(
-            tooltip: saved ? 'Remove from wishlist' : 'Save to wishlist',
-            icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
-            onPressed: () async {
-              try {
-                await ref.read(cartRepositoryProvider).toggleWishlist(product.id, isSaved: saved);
-              } catch (e, s) {
-                logError('wishlist', e, s);
-                if (context.mounted) _snack('Sign in to save items.');
-              }
+          ValueListenableBuilder<Map<String, bool>>(
+            valueListenable: ref.watch(wishlistOverridesProvider),
+            builder: (context, overrides, _) {
+              final shown = overrides[product.id] ?? saved;
+              return IconButton(
+                tooltip: shown ? 'Remove from wishlist' : 'Save to wishlist',
+                icon: Icon(shown ? Icons.favorite : Icons.favorite_border),
+                onPressed: () => _toggleWishlist(context, ref, product.id, saved),
+              );
             },
           ),
         ],
@@ -227,5 +226,27 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         ),
       ),
     );
+  }
+}
+
+/// Flips the heart at once. The server write must finish within 8 seconds;
+/// if it fails or times out, the heart goes back and a message appears.
+Future<void> _toggleWishlist(BuildContext context, WidgetRef ref, String productId, bool saved) async {
+  final overrides = ref.read(wishlistOverridesProvider);
+  overrides.value = {...overrides.value, productId: !saved};
+  try {
+    await ref
+        .read(cartRepositoryProvider)
+        .toggleWishlist(productId, isSaved: saved)
+        .timeout(const Duration(seconds: 8));
+    overrides.value = Map.of(overrides.value)..remove(productId);
+  } catch (e, s) {
+    logError('wishlist', e, s);
+    overrides.value = Map.of(overrides.value)..remove(productId);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Couldn't save. Check your connection or sign in, then try again.")),
+      );
+    }
   }
 }
