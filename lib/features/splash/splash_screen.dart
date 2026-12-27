@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../core/config/env.dart';
 import '../../core/glass/app_backdrop.dart';
+import '../../shared/widgets/chip_loader.dart';
 
-/// Letters of the app name rise in one by one (about 2.1 s), then a thin loader fades in over the last 0.75 s.
+/// Letters of the app name rise in one by one (done by about 2.9 s) while the chip loader fades in.
+/// SessionController.splashHold keeps this screen up long enough to read the name.
 /// With reduced motion on, everything shows at once.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -82,10 +84,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               const SizedBox(height: 32),
               FadeTransition(
                 opacity: _loader,
-                child: SizedBox(
-                  width: 120,
-                  child: LinearProgressIndicator(minHeight: 3, borderRadius: BorderRadius.circular(2)),
-                ),
+                child: const ChipLoader(),
               ),
             ],
           ),

@@ -42,7 +42,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final path = state.uri.path;
 
-      if (session.isLoading) return path == '/splash' ? null : '/splash';
+      // /verify stays put: a reset code signs the user in before the new password is typed.
+      if (session.isLoading) return path == '/splash' || path == '/verify' ? null : '/splash';
       if (!session.isSignedIn) return (path == '/sign-in' || path == '/policies' || path == '/verify') ? null : '/sign-in';
       if (path == '/sign-in' || path == '/splash') return session.isAdmin ? '/admin' : '/';
       if (path.startsWith('/admin') && !session.isAdmin) return '/';
