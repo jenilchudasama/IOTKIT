@@ -27,7 +27,7 @@ class MainShell extends ConsumerWidget {
         bottomNavigationBar: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: GlassPanel(
               radius: 20,
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),

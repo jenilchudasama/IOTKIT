@@ -124,7 +124,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                 if (product.brand.isNotEmpty) Text(product.brand, style: theme.textTheme.bodySmall?.copyWith(color: muted)),
                 const SizedBox(height: 4),
                 Text(product.name, style: theme.textTheme.headlineMedium),
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
@@ -161,7 +161,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                   const SizedBox(height: 8),
                   for (final s in product.specs)
                     Container(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.dividerColor))),
                       child: Row(
                         children: [
@@ -177,7 +177,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                   const SizedBox(height: 8),
                   for (final item in product.includes)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.only(bottom: 4),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -202,10 +202,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
       bottomNavigationBar: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: GlassPanel(
             radius: 20,
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(16),
             child: FilledButton(
               onPressed: product.inStock && !_added ? _addToCart : null,
               child: AnimatedSwitcher(

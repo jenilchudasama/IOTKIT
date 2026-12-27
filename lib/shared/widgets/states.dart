@@ -26,7 +26,7 @@ class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStat
     if (_still) {
       _pulse.stop();
     } else if (!_pulse.isAnimating) {
-      _pulse.repeat(reverse: true);
+      _pulse.repeat();
     }
   }
 
@@ -39,16 +39,32 @@ class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     final base = Theme.of(context).colorScheme.onSurface;
+    final radius = BorderRadius.circular(widget.radius);
     return AnimatedBuilder(
       animation: _pulse,
-      builder: (context, _) => Container(
-        width: widget.width,
-        height: widget.height,
-        decoration: BoxDecoration(
-          color: base.withValues(alpha: _still ? 0.08 : 0.05 + 0.07 * _pulse.value),
-          borderRadius: BorderRadius.circular(widget.radius),
-        ),
-      ),
+      builder: (context, _) {
+        // Shimmer: a soft highlight sweeps left to right across the block.
+        final t = _pulse.value * 2 - 1;
+        return Container(
+          width: widget.width,
+          height: widget.height,
+          decoration: BoxDecoration(
+            color: _still ? base.withValues(alpha: 0.08) : null,
+            gradient: _still
+                ? null
+                : LinearGradient(
+                    begin: Alignment(-1 + t, 0),
+                    end: Alignment(1 + t, 0),
+                    colors: [
+                      base.withValues(alpha: 0.05),
+                      base.withValues(alpha: 0.14),
+                      base.withValues(alpha: 0.05),
+                    ],
+                  ),
+            borderRadius: radius,
+          ),
+        );
+      },
     );
   }
 }
@@ -67,14 +83,14 @@ class ProductCardSkeleton extends StatelessWidget {
           AspectRatio(aspectRatio: 1, child: SizedBox.expand(child: SkeletonBox(radius: 0))),
           const Expanded(
             child: Padding(
-              padding: EdgeInsets.all(12),
+              padding: EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SkeletonBox(width: 60, height: 10),
                   SizedBox(height: 8),
                   SkeletonBox(height: 14),
-                  SizedBox(height: 6),
+                  SizedBox(height: 4),
                   SkeletonBox(width: 110, height: 14),
                 ],
               ),
@@ -98,7 +114,7 @@ class ListSkeleton extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       physics: const NeverScrollableScrollPhysics(),
       itemCount: count,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => const SizedBox(height: 16),
       itemBuilder: (_, _) => const SkeletonBox(height: 96, radius: 16),
     );
   }
@@ -161,7 +177,7 @@ class EmptyView extends StatelessWidget {
               Text(body!, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
             ],
             if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
               FilledButton(onPressed: onAction, child: Text(actionLabel!)),
             ],
           ],

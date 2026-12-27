@@ -178,28 +178,28 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 padding: const EdgeInsets.all(16),
                 children: [
                   Text('Delivery address', style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   Form(
                     key: _formKey,
                     child: Column(
                       children: [
                         TextFormField(controller: _name, decoration: const InputDecoration(labelText: 'Full name'), validator: _required),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         TextFormField(
                           controller: _phone,
                           keyboardType: TextInputType.phone,
                           decoration: const InputDecoration(labelText: 'Mobile number'),
                           validator: (v) => (v == null || v.trim().length < 10) ? 'Enter 10 digits' : null,
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         TextFormField(controller: _line1, decoration: const InputDecoration(labelText: 'Address line 1'), validator: _required),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         TextFormField(controller: _line2, decoration: const InputDecoration(labelText: 'Address line 2 (optional)')),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         TextFormField(controller: _city, decoration: const InputDecoration(labelText: 'City'), validator: _required),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         TextFormField(controller: _state, decoration: const InputDecoration(labelText: 'State'), validator: _required),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
                         TextFormField(
                           controller: _pin,
                           keyboardType: TextInputType.number,
@@ -211,7 +211,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                             helperText: _pinBusy ? 'Finding city and state...' : _pinNote,
                             suffixIcon: _pinBusy
                                 ? const Padding(
-                                    padding: EdgeInsets.all(14),
+                                    padding: EdgeInsets.all(16),
                                     child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
                                   )
                                 : null,
@@ -219,7 +219,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                           validator: (v) => (v == null || v.trim().length != 6) ? 'Enter 6 digits' : null,
                         ),
                         if (_areas.isNotEmpty) ...[
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 16),
                           DropdownButtonFormField<String>(
                             key: ValueKey(_areas.join('|')),
                             initialValue: _selectedArea,
@@ -249,7 +249,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   const SizedBox(height: 8),
                   for (final l in lines)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
+                      padding: const EdgeInsets.only(bottom: 4),
                       child: Row(
                         children: [
                           Expanded(child: Text('${l.product.name} x ${l.qty}')),
@@ -263,9 +263,9 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   Row(children: [const Text('Total'), const Spacer(), Text(formatInr(total), style: theme.textTheme.titleMedium)]),
                   const SizedBox(height: 16),
                   Text('Payment: cash on delivery. Pay the delivery person when the order arrives.', style: theme.textTheme.bodySmall),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   Text('Important', style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
                   Text(
                     'Please check your order details carefully before placing an order. Record a complete unboxing video when you receive your package. Once the correct product is delivered, it cannot be returned or cancelled under this voluntary policy, subject to applicable consumer protection laws.',
                     style: theme.textTheme.bodySmall,
@@ -294,7 +294,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                 child: FilledButton(
                   onPressed: _busy || !_agreed ? null : () => _placeOrder(lines),
                   child: _busy
-                      ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                      ? const SizedBox(width: 24, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
                       : Text('Place order, ${formatInr(total)}'),
                 ),
               ),

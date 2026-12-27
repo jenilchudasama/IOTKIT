@@ -79,13 +79,13 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                   suffixIcon: IconButton(
                     tooltip: 'Track',
                     icon: _busy
-                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                        ? const SizedBox(width: 16, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                         : const Icon(Icons.arrow_forward),
                     onPressed: _busy ? null : _search,
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
               if (_searched && !_busy && _result == null)
                 const EmptyView(
                   title: 'Not found',
@@ -93,9 +93,9 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                 ),
               if (_result != null) ...[
                 FadeSlideIn(index: 0, child: _Summary(result: _result!)),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 Text('Journey', style: theme.textTheme.titleMedium),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 if (_result!.events.isEmpty)
                   Text(
                     'Checkpoints appear here as the courier scans the parcel.',
@@ -122,7 +122,7 @@ class _Summary extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(gradient: AppGradients.sunrise, borderRadius: BorderRadius.circular(22)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -136,7 +136,7 @@ class _Summary extends StatelessWidget {
             orderStatusLabels[result.status] ?? result.status,
             style: theme.textTheme.headlineMedium?.copyWith(color: Colors.white),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
             'Tracking ${result.trackingNo}',
             style: theme.textTheme.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
@@ -180,12 +180,12 @@ class _EventRow extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(bottom: 18),
+              padding: const EdgeInsets.only(bottom: 16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(event.note, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: latest ? FontWeight.w700 : null)),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 4),
                   Text(
                     '${event.location.isEmpty ? 'Location not set' : event.location} · ${formatDate(event.eventAt)}',
                     style: theme.textTheme.bodySmall,

@@ -84,7 +84,7 @@ class AdminDashboardScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(16),
             children: [
               FadeSlideIn(index: 0, child: _Header(lowStock: lowStock.length)),
-              const SizedBox(height: 20),
+              const SizedBox(height: 24),
               FadeSlideIn(
                 index: 1,
                 child: LayoutBuilder(
@@ -106,17 +106,17 @@ class AdminDashboardScreen extends ConsumerWidget {
                   },
                 ),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 32),
               Text('Manage', style: theme.textTheme.titleMedium),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               for (var i = 0; i < links.length; i++)
                 FadeSlideIn(
                   index: i + 2,
                   child: _LinkTile(data: links[i]),
                 ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 32),
               Text('Low stock, under 5 units', style: theme.textTheme.titleMedium),
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               if (lowStock.isEmpty)
                 const EmptyView(title: 'Stock is healthy', body: 'Products under 5 units appear here.')
               else
@@ -147,7 +147,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: AppGradients.sunrise,
         borderRadius: BorderRadius.circular(20),
@@ -167,9 +167,9 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
           Container(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.22),
               borderRadius: BorderRadius.circular(14),
@@ -202,7 +202,7 @@ class _Metric extends StatelessWidget {
     final theme = Theme.of(context);
     // Intrinsic height: the card grows with its text instead of clipping it.
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
@@ -218,7 +218,7 @@ class _Metric extends StatelessWidget {
             decoration: BoxDecoration(gradient: data.gradient, borderRadius: BorderRadius.circular(10)),
             child: Icon(data.icon, color: Colors.white, size: 20),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Text(data.label, style: theme.textTheme.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
           const SizedBox(height: 4),
           FittedBox(
@@ -250,13 +250,13 @@ class _LinkTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Card(
         clipBehavior: Clip.antiAlias,
         child: PressScale(
           onTap: () => context.push(data.route),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Row(
               children: [
                 Container(
@@ -265,7 +265,7 @@ class _LinkTile extends StatelessWidget {
                   decoration: BoxDecoration(gradient: data.gradient, borderRadius: BorderRadius.circular(12)),
                   child: Icon(data.icon, color: Colors.white, size: 22),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Text(
                     data.title,

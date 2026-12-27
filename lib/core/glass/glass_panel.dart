@@ -1,8 +1,10 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// A solid bordered panel for fixed regions: bottom navigation, summary bars.
+/// Frosted panel for fixed regions: bottom navigation, summary bars, cards.
 class GlassPanel extends StatelessWidget {
   const GlassPanel({
     super.key,
@@ -17,14 +19,22 @@ class GlassPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.nightSurface : AppColors.surface,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: Theme.of(context).dividerColor),
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final borderRadius = BorderRadius.circular(radius);
+    return ClipRRect(
+      borderRadius: borderRadius,
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: (isDark ? AppColors.nightSurface : AppColors.surface).withValues(alpha: 0.72),
+            borderRadius: borderRadius,
+            border: Border.all(color: theme.dividerColor),
+          ),
+          child: Padding(padding: padding, child: child),
+        ),
       ),
-      child: Padding(padding: padding, child: child),
     );
   }
 }

@@ -72,7 +72,7 @@ class OrdersScreen extends ConsumerWidget {
                   : ListView.separated(
                       padding: const EdgeInsets.all(16),
                       itemCount: orders.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 12),
+                      separatorBuilder: (_, _) => const SizedBox(height: 16),
                       itemBuilder: (context, i) => FadeSlideIn(index: i, child: OrderCard(order: orders[i])),
                     ),
         ),
@@ -163,13 +163,13 @@ class OrderCard extends ConsumerWidget {
             ),
             const SizedBox(height: 4),
             Text(formatDate(order.createdAt), style: theme.textTheme.bodySmall?.copyWith(color: muted)),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             if (!cancelled) OrderTimeline(status: order.status),
             if (cancelled && order.cancelReason.isNotEmpty) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.error.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(14),
@@ -177,9 +177,9 @@ class OrderCard extends ConsumerWidget {
                 child: Text('Reason from IOT KIT: ${order.cancelReason}', style: theme.textTheme.bodyMedium),
               ),
             ],
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Text(names, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(child: Text('Cash on delivery', style: theme.textTheme.bodySmall)),
@@ -187,22 +187,22 @@ class OrderCard extends ConsumerWidget {
               ],
             ),
             if (order.trackingNo.isNotEmpty) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               _TrackingBox(courier: order.courier, trackingNo: order.trackingNo),
             ],
             if (order.status == 'placed') ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               OutlinedButton(onPressed: () => _cancel(context, ref), child: const Text('Cancel order')),
             ],
             if (report != null) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Text(
                 'Incorrect product report: ${returnStatusLabels[report.status] ?? report.status}',
                 style: theme.textTheme.bodyMedium,
               ),
               if (report.adminNote.isNotEmpty) Text(report.adminNote, style: theme.textTheme.bodySmall),
             ] else if (order.status == 'delivered' && order.canReport) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               OutlinedButton(
                 onPressed: () => _report(context),
                 child: const Text('Report incorrect product'),
@@ -230,7 +230,7 @@ class _TrackingBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: AppGradients.lagoon,
         borderRadius: BorderRadius.circular(14),
@@ -242,7 +242,7 @@ class _TrackingBox extends StatelessWidget {
             courier.isEmpty ? 'Shipment' : courier,
             style: theme.textTheme.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Row(
             children: [
               Expanded(
@@ -266,7 +266,7 @@ class _TrackingBox extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           SizedBox(
             width: double.infinity,
             child: FilledButton.tonal(

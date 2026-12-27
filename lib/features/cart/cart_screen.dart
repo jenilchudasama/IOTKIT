@@ -59,7 +59,7 @@ class CartScreen extends ConsumerWidget {
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                     itemCount: lines.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 16),
                     itemBuilder: (context, i) => FadeSlideIn(
                       index: i,
                       child: _CartTile(line: lines[i]),
@@ -71,7 +71,7 @@ class CartScreen extends ConsumerWidget {
           : SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 child: GlassPanel(
                   radius: 20,
                   child: Column(
@@ -92,7 +92,7 @@ class CartScreen extends ConsumerWidget {
                           style: theme.textTheme.bodySmall,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton(
@@ -133,7 +133,7 @@ class _CartTile extends ConsumerWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -141,7 +141,7 @@ class _CartTile extends ConsumerWidget {
               borderRadius: BorderRadius.circular(8),
               child: NetImage(url: image, width: 84, height: 84, decodeWidth: 168),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

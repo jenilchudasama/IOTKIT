@@ -81,9 +81,9 @@ class _AdminBannersScreenState extends ConsumerState<AdminBannersScreen> {
                     itemBuilder: (context, i) {
                       final b = items[i];
                       return Card(
-                        margin: const EdgeInsets.only(bottom: 12),
+                        margin: const EdgeInsets.only(bottom: 16),
                         child: Padding(
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(16),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

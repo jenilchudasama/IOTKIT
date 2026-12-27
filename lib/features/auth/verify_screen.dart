@@ -156,11 +156,11 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                       onPressed: () => context.go('/sign-in'),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   const Center(child: BrandMark(size: 56)),
                   const SizedBox(height: 24),
                   Text(title, textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Text(
                     _codeAccepted
                         ? 'Use at least 8 characters.'
@@ -192,12 +192,12 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                   const SizedBox(height: 16),
                   if (_error != null)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 16),
                       child: Text(_error!, textAlign: TextAlign.center, style: TextStyle(color: theme.colorScheme.error)),
                     ),
                   if (_notice != null)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.only(bottom: 16),
                       child: Text(_notice!, textAlign: TextAlign.center, style: TextStyle(color: AppColors.teal)),
                     ),
                   PressScale(
@@ -213,14 +213,14 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                         ],
                       ),
                       child: _busy
-                          ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))
+                          ? const SizedBox(width: 24, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))
                           : Text(
                               _codeAccepted ? 'Save password' : (_isRecovery ? 'Continue' : 'Confirm and open app'),
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
+                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
                             ),
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   if (!_codeAccepted)
                     Center(
                       child: TextButton(

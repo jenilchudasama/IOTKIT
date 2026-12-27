@@ -1,8 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/formatters.dart';
 import '../../core/motion/motion.dart';
+import '../../core/theme/app_colors.dart';
 import '../../data/models/models.dart';
 import '../../data/providers.dart';
 import '../../data/storage_urls.dart';
@@ -65,7 +68,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.start,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
                   TextField(
                     controller: _search,
                     decoration: const InputDecoration(
@@ -75,7 +78,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     onChanged: (v) => setState(() => _query = v.trim()),
                   ),
                   if (settings.announcement.isNotEmpty) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                     Text(settings.announcement, style: theme.textTheme.bodySmall),
                   ],
                   const SizedBox(height: 16),
@@ -170,7 +173,7 @@ class _BannerStrip extends StatefulWidget {
 }
 
 class _BannerStripState extends State<_BannerStrip> {
-  final _controller = PageController(viewportFraction: 0.92);
+  final _controller = PageController();
 
   @override
   void dispose() {
@@ -182,32 +185,51 @@ class _BannerStripState extends State<_BannerStrip> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SizedBox(
-      height: 210,
-      child: PageView.builder(
-        controller: _controller,
-        itemCount: widget.banners.length,
-        itemBuilder: (context, i) {
-          final b = widget.banners[i];
-          // Title sits below the image, not on top of it, so nothing overlaps.
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: Column(
-              children: [
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: NetImage(url: storageUrl('banners', b.imagePath), width: double.infinity, decodeWidth: 640),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(b.title, style: theme.textTheme.titleMedium),
-                ),
-              ],
+      height: 240,
+      child: Stack(
+        children: [
+          // Ambient light: a soft copper glow under the hero.
+          Positioned(
+            left: -40,
+            right: -40,
+            bottom: -60,
+            height: 120,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(colors: [AppColors.coral.withValues(alpha: 0.28), AppColors.coral.withValues(alpha: 0)]),
+              ),
             ),
-          );
-        },
+          ),
+          PageView.builder(
+            controller: _controller,
+            itemCount: widget.banners.length,
+            itemBuilder: (context, i) {
+              final b = widget.banners[i];
+              // Full-bleed image with the title on a frosted glass strip at the bottom.
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  NetImage(url: storageUrl('banners', b.imagePath), width: double.infinity, decodeWidth: 960),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: ClipRect(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                        child: Container(
+                          padding: const EdgeInsets.all(16),
+                          color: theme.colorScheme.surface.withValues(alpha: 0.72),
+                          child: Text(b.title, style: theme.textTheme.titleLarge),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
       ),
     );
   }

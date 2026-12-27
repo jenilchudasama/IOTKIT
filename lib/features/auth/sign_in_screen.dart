@@ -146,9 +146,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Center(child: BrandMark(size: 64)),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 16),
                       const Center(child: Wordmark()),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 4),
                       Text('Learn. Build. Innovate.', textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: muted)),
                       const SizedBox(height: 32),
                       _ModeSwitch(
@@ -158,7 +158,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                           _error = null;
                         }),
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 24),
                       AnimatedSize(
                         duration: const Duration(milliseconds: 260),
                         curve: Curves.easeOutCubic,
@@ -174,7 +174,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                                 validator: (v) => _required(v, 'full name'),
                                 textInputAction: TextInputAction.next,
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 16),
                               _Field(
                                 controller: _phone,
                                 label: 'Mobile number',
@@ -183,7 +183,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                                 validator: _phoneRule,
                                 textInputAction: TextInputAction.next,
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 16),
                             ],
                             _Field(
                               controller: _email,
@@ -193,7 +193,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                               validator: _emailRule,
                               textInputAction: TextInputAction.next,
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 16),
                             _Field(
                               controller: _password,
                               label: 'Password',
@@ -227,7 +227,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                             ? const SizedBox(key: ValueKey('none'))
                             : Padding(
                                 key: ValueKey(_error),
-                                padding: const EdgeInsets.only(bottom: 12),
+                                padding: const EdgeInsets.only(bottom: 16),
                                 child: Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
                               ),
                       ),
@@ -236,18 +236,18 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         busy: _busy,
                         onTap: _busy ? null : _submit,
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 24),
                       Row(
                         children: [
                           Expanded(child: Divider(color: theme.dividerColor)),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Text('or', style: theme.textTheme.bodySmall?.copyWith(color: muted)),
                           ),
                           Expanded(child: Divider(color: theme.dividerColor)),
                         ],
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 24),
                       PressScale(
                         onTap: () {
                           if (!_busy) _google();
@@ -267,13 +267,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               const GoogleG(size: 20),
-                              const SizedBox(width: 12),
+                              const SizedBox(width: 16),
                               Text('Continue with Google', style: theme.textTheme.labelLarge),
                             ],
                           ),
                         ),
                       ),
-                      const SizedBox(height: 26),
+                      const SizedBox(height: 24),
                       Center(
                         child: TextButton(
                           onPressed: () => context.push('/policies'),
@@ -416,8 +416,8 @@ class _GradientButton extends StatelessWidget {
               : [BoxShadow(color: AppColors.coral.withValues(alpha: 0.3), blurRadius: 18, offset: const Offset(0, 8))],
         ),
         child: busy
-            ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))
-            : Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16)),
+            ? const SizedBox(width: 24, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))
+            : Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
       ),
     );
   }

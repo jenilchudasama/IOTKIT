@@ -24,15 +24,15 @@ class SetupRequiredApp extends StatelessWidget {
                 Text('Setup required', style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: 16),
                 const Text('Fill these values in env.json, then run the app again:'),
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 for (final key in missing)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
+                    padding: const EdgeInsets.only(bottom: 4),
                     child: Text(key, style: const TextStyle(fontWeight: FontWeight.w600)),
                   ),
                 const SizedBox(height: 24),
                 const Text('Run command:'),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
                 const SelectableText('flutter run --dart-define-from-file=env.json'),
               ],
             ),

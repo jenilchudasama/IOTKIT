@@ -21,7 +21,7 @@ class PoliciesScreen extends StatelessWidget {
                   child: _SectionBody(section: section),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
             ],
             const SizedBox(height: 4),
             Text(policyFooter, style: theme.textTheme.bodySmall),
@@ -41,12 +41,12 @@ class _SectionBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final children = <Widget>[Text(section.title, style: theme.textTheme.titleMedium), const SizedBox(height: 10)];
+    final children = <Widget>[Text(section.title, style: theme.textTheme.titleMedium), const SizedBox(height: 8)];
     var number = 0;
     for (final point in section.points) {
       if (point.startsWith('- ')) {
         children.add(Padding(
-          padding: const EdgeInsets.only(left: 28, bottom: 6),
+          padding: const EdgeInsets.only(left: 32, bottom: 4),
           child: Text('• ${point.substring(2)}', style: theme.textTheme.bodyMedium),
         ));
       } else {

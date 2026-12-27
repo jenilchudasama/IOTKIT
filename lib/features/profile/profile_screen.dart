@@ -78,7 +78,7 @@ class ProfileScreen extends ConsumerWidget {
                 index: 0,
                 child: _IdentityCard(name: name, email: email, phone: phone, isAdmin: isAdmin),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               FadeSlideIn(
                 index: 1,
                 child: _QuickRow(
@@ -90,7 +90,7 @@ class ProfileScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 24),
               _Section(
                 title: 'Orders and updates',
                 index: 2,
@@ -108,7 +108,7 @@ class ProfileScreen extends ConsumerWidget {
                     _Item(Icons.admin_panel_settings_outlined, 'Admin dashboard', AppGradients.blush, () => context.go('/admin')),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               _Section(
                 title: 'Help and policies',
                 index: 3,
@@ -132,7 +132,7 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               _Section(
                 title: 'Device',
                 index: 4,
@@ -145,7 +145,7 @@ class ProfileScreen extends ConsumerWidget {
                   }),
                 ],
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 32),
               OutlinedButton.icon(
                 onPressed: () => ref.read(accountRepositoryProvider).signOut(),
                 icon: const Icon(Icons.logout),
@@ -180,7 +180,7 @@ class _IdentityCard extends StatelessWidget {
     final theme = Theme.of(context);
     final initial = (name.isNotEmpty ? name : email).characters.firstOrNull?.toUpperCase() ?? '?';
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(gradient: AppGradients.lagoon, borderRadius: BorderRadius.circular(22)),
       child: Row(
         children: [
@@ -209,15 +209,15 @@ class _IdentityCard extends StatelessWidget {
                     style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
                   ),
                 if (phone.isNotEmpty) ...[
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 4),
                   Text(
                     '+91 $phone',
                     style: theme.textTheme.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.85)),
                   ),
                 ],
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(20),
@@ -256,7 +256,7 @@ class _QuickRow extends StatelessWidget {
     final theme = Theme.of(context);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
         child: Row(
           children: [
             for (final q in items)
@@ -267,7 +267,7 @@ class _QuickRow extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(q.icon, color: theme.colorScheme.primary),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 4),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
@@ -325,7 +325,7 @@ class _Section extends StatelessWidget {
                   InkWell(
                     onTap: items[i].onTap,
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                       child: Row(
                         children: [
                           Container(
@@ -334,7 +334,7 @@ class _Section extends StatelessWidget {
                             decoration: BoxDecoration(gradient: items[i].gradient, borderRadius: BorderRadius.circular(11)),
                             child: Icon(items[i].icon, color: Colors.white, size: 18),
                           ),
-                          const SizedBox(width: 14),
+                          const SizedBox(width: 16),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -353,7 +353,7 @@ class _Section extends StatelessWidget {
                           if (items[i].badge != null)
                             Container(
                               margin: const EdgeInsets.only(right: 8),
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(color: theme.colorScheme.primary, borderRadius: BorderRadius.circular(12)),
                               child: Text(items[i].badge!, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
                             ),

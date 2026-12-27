@@ -123,7 +123,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
   }
 
   Widget _f(TextEditingController c, String label, {int lines = 1, TextInputType? type}) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.only(bottom: 16),
         child: TextField(controller: c, maxLines: lines, keyboardType: type, decoration: InputDecoration(labelText: label)),
       );
 
@@ -137,7 +137,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
         Text(inv.invoiceNo, style: theme.textTheme.titleLarge),
         const SizedBox(height: 4),
         Text('Created ${formatDate(inv.createdAt)}', style: theme.textTheme.bodySmall),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         Text('Bill to', style: theme.textTheme.titleMedium),
         const SizedBox(height: 8),
         _f(_billName, 'Customer name'),
@@ -154,7 +154,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
         const SizedBox(height: 8),
         for (var i = 0; i < inv.items.length; i++)
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 8),
             child: Row(
               children: [
                 Expanded(
@@ -164,7 +164,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 16),
                 SizedBox(
                   width: 120,
                   child: TextField(
@@ -180,7 +180,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
         _f(_notes, 'Notes on the invoice', lines: 2),
         Text('Shipping ${formatInr(inv.shipping)} and GST ${formatInr(inv.tax)} are taken from the order.',
             style: theme.textTheme.bodySmall),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         Row(
           children: [
             Expanded(
@@ -189,7 +189,7 @@ class _InvoiceFormState extends ConsumerState<_InvoiceForm> {
                 child: const Text('Save'),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 16),
             Expanded(
               child: FilledButton(
                 onPressed: _busy ? null : _download,

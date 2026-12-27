@@ -232,7 +232,7 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
                       ],
                       onChanged: (v) => setState(() => _categoryId = v),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                     _field(_brand, 'Brand'),
                     _field(_shortDesc, 'Short description', maxLines: 2),
                     _field(_longDesc, 'Long description', maxLines: 6),
@@ -240,14 +240,14 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
                     Row(
                       children: [
                         Expanded(child: _field(_mrp, 'MRP (₹)', keyboard: TextInputType.number, validator: _number)),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 16),
                         Expanded(child: _field(_price, 'Selling price (₹)', keyboard: TextInputType.number, validator: _number)),
                       ],
                     ),
                     Row(
                       children: [
                         Expanded(child: _field(_gst, 'GST %', keyboard: TextInputType.number, validator: _number)),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 16),
                         Expanded(child: _field(_stock, 'Stock', keyboard: TextInputType.number, validator: _number)),
                       ],
                     ),
@@ -277,7 +277,7 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 16),
                     OutlinedButton.icon(
                       onPressed: _busy ? null : _addImages,
                       icon: const Icon(Icons.add_photo_alternate_outlined),
@@ -310,7 +310,7 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
   }
 
   Widget _section(ThemeData theme, String title) => Padding(
-        padding: const EdgeInsets.only(top: 20, bottom: 8),
+        padding: const EdgeInsets.only(top: 24, bottom: 8),
         child: Text(title, style: theme.textTheme.titleMedium),
       );
 
@@ -322,7 +322,7 @@ class _ProductEditorScreenState extends ConsumerState<ProductEditorScreen> {
     String? Function(String?)? validator,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: c,
         maxLines: maxLines,

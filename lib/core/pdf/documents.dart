@@ -19,7 +19,7 @@ pw.TextStyle _s(double size, {bool bold = false, PdfColor color = _ink}) =>
     pw.TextStyle(fontSize: size, fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal, color: color);
 
 pw.Widget _cell(String text, {bool bold = false, pw.TextAlign align = pw.TextAlign.left}) => pw.Padding(
-      padding: const pw.EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+      padding: const pw.EdgeInsets.symmetric(vertical: 4, horizontal: 4),
       child: pw.Text(text, style: _s(10, bold: bold), textAlign: align),
     );
 
@@ -97,10 +97,10 @@ Future<Uint8List> buildInvoicePdf(AppInvoice inv) async {
             ]),
           ),
         ),
-        pw.SizedBox(height: 20),
+        pw.SizedBox(height: 24),
         pw.Text('Payment: Cash on delivery', style: _s(10)),
         if (inv.notes.isNotEmpty) ...[
-          pw.SizedBox(height: 12),
+          pw.SizedBox(height: 16),
           pw.Text('Notes: ${inv.notes}', style: _s(10, color: _muted)),
         ],
         pw.SizedBox(height: 32),
@@ -112,7 +112,7 @@ Future<Uint8List> buildInvoicePdf(AppInvoice inv) async {
 }
 
 pw.Widget _totalRow(String label, String value, {bool bold = false}) => pw.Padding(
-      padding: const pw.EdgeInsets.symmetric(vertical: 3),
+      padding: const pw.EdgeInsets.symmetric(vertical: 4),
       child: pw.Row(children: [
         pw.Expanded(child: pw.Text(label, style: _s(10, bold: bold))),
         pw.Text(value, style: _s(10, bold: bold)),
@@ -169,7 +169,7 @@ Future<Uint8List> buildMonthlyReportPdf({
         ]),
         pw.SizedBox(height: 24),
         pw.Text('Top products', style: _s(12, bold: true)),
-        pw.SizedBox(height: 6),
+        pw.SizedBox(height: 4),
         pw.Table(
           border: const pw.TableBorder(bottom: pw.BorderSide(color: _line, width: 0.6)),
           columnWidths: {0: const pw.FlexColumnWidth(4), 1: const pw.FlexColumnWidth(1), 2: const pw.FlexColumnWidth(2)},
@@ -189,7 +189,7 @@ Future<Uint8List> buildMonthlyReportPdf({
         ),
         pw.SizedBox(height: 24),
         pw.Text('All orders', style: _s(12, bold: true)),
-        pw.SizedBox(height: 6),
+        pw.SizedBox(height: 4),
         pw.Table(
           border: const pw.TableBorder(bottom: pw.BorderSide(color: _line, width: 0.6)),
           columnWidths: {
@@ -223,7 +223,7 @@ Future<Uint8List> buildMonthlyReportPdf({
 pw.Widget _kpi(String label, String value) => pw.Expanded(
       child: pw.Container(
         margin: const pw.EdgeInsets.only(right: 8),
-        padding: const pw.EdgeInsets.all(12),
+        padding: const pw.EdgeInsets.all(16),
         decoration: pw.BoxDecoration(border: pw.Border.all(color: _line, width: 0.6), borderRadius: pw.BorderRadius.circular(6)),
         child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
           pw.Text(label, style: _s(9, color: _muted)),

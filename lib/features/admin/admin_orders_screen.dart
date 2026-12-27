@@ -53,7 +53,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
               height: 56,
               child: ListView(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
@@ -79,7 +79,7 @@ class _AdminOrdersScreenState extends ConsumerState<AdminOrdersScreen> {
                       : ListView.separated(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                           itemCount: list.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 12),
+                          separatorBuilder: (_, _) => const SizedBox(height: 16),
                           itemBuilder: (context, i) {
                             final o = list[i];
                             return Card(
@@ -236,11 +236,11 @@ class _OrderEditSheetState extends ConsumerState<_OrderEditSheet> {
             Text('Order #${o.id.substring(0, 8).toUpperCase()}', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(names),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text('Deliver to', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 4),
             SelectableText(o.address.isEmpty ? 'No address saved on this order.' : addressText),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text('Total ${formatInr(o.total)} · Cash on delivery'),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
@@ -252,19 +252,19 @@ class _OrderEditSheetState extends ConsumerState<_OrderEditSheet> {
               ],
               onChanged: (v) => setState(() => _status = v ?? _status),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             TextField(controller: _courier, decoration: const InputDecoration(labelText: 'Courier')),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             TextField(controller: _tracking, decoration: const InputDecoration(labelText: 'Tracking number (required to ship)')),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             _CheckpointList(orderId: o.id),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             FilledButton(
               onPressed: _busy ? null : _save,
               child: Text(_busy ? 'Saving...' : 'Save'),
             ),
             if (o.status == 'placed' || o.status == 'confirmed' || o.status == 'packed') ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: _busy ? null : _cancelWithRemark,
                 icon: const Icon(Icons.cancel_outlined),
@@ -272,7 +272,7 @@ class _OrderEditSheetState extends ConsumerState<_OrderEditSheet> {
               ),
             ],
             if (o.status != 'placed' && o.status != 'cancelled') ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: () => context.push('/admin/invoice/${o.id}'),
                 icon: const Icon(Icons.receipt_outlined),

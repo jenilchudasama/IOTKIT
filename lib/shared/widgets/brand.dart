@@ -47,7 +47,7 @@ class IotKitLockup extends StatelessWidget {
             Text(
               'IOT KIT',
               style: GoogleFonts.inter(
-                fontSize: markSize * 0.42,
+                fontSize: 28,
                 fontWeight: FontWeight.w800,
                 letterSpacing: markSize * 0.02,
                 height: 1,
@@ -111,7 +111,7 @@ class Wordmark extends StatelessWidget {
     final theme = Theme.of(context);
     return Text(
       'IOT KIT',
-      style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2.4, color: theme.colorScheme.onSurface),
+      style: GoogleFonts.inter(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: 2.4, color: theme.colorScheme.onSurface),
     );
   }
 }

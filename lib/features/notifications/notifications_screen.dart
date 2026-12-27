@@ -28,7 +28,7 @@ class NotificationsScreen extends ConsumerWidget {
                   : ListView.separated(
                       padding: const EdgeInsets.all(16),
                       itemCount: items.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (context, i) {
                         final n = items[i];
                         return FadeSlideIn(
@@ -44,13 +44,13 @@ class NotificationsScreen extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Padding(
-                                      padding: const EdgeInsets.only(top: 6),
+                                      padding: const EdgeInsets.only(top: 4),
                                       child: CircleAvatar(
                                         radius: 4,
                                         backgroundColor: n.read ? Colors.transparent : theme.colorScheme.primary,
                                       ),
                                     ),
-                                    const SizedBox(width: 12),
+                                    const SizedBox(width: 16),
                                     Expanded(
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +58,7 @@ class NotificationsScreen extends ConsumerWidget {
                                           Text(n.title, style: theme.textTheme.titleMedium),
                                           const SizedBox(height: 4),
                                           Text(n.body, style: theme.textTheme.bodyMedium),
-                                          const SizedBox(height: 6),
+                                          const SizedBox(height: 4),
                                           Text(formatDate(n.createdAt), style: theme.textTheme.bodySmall),
                                         ],
                                       ),

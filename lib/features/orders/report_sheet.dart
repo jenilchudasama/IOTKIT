@@ -118,7 +118,7 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
               maxLines: 3,
               decoration: const InputDecoration(labelText: 'Describe the problem'),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: _busy ? null : _pickPhotos,
               icon: const Icon(Icons.photo_camera_back_outlined),
@@ -148,7 +148,7 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
               onChanged: _busy ? null : (v) => setState(() => _recordedVideo = v ?? false),
               title: const Text('My video is one continuous, unedited recording of the opening.'),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             FilledButton(
               onPressed: _busy ? null : _submit,
               child: Text(_busy ? _progress : 'Send report'),

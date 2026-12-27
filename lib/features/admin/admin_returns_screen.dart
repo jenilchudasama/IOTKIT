@@ -78,7 +78,7 @@ class AdminReturnsScreen extends ConsumerWidget {
                 : ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: items.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => const SizedBox(height: 16),
                     itemBuilder: (context, i) {
                       final r = items[i];
                       return Card(
@@ -97,7 +97,7 @@ class AdminReturnsScreen extends ConsumerWidget {
                                 '${r.photoPaths.length} photo(s) and 1 video. Status: ${returnStatusLabels[r.status] ?? r.status}',
                                 style: theme.textTheme.bodySmall,
                               ),
-                              const SizedBox(height: 12),
+                              const SizedBox(height: 16),
                               Wrap(
                                 spacing: 8,
                                 runSpacing: 8,

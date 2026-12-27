@@ -57,14 +57,15 @@ class AppTheme {
     TextStyle heading(double size, FontWeight weight) =>
         GoogleFonts.inter(fontSize: size, fontWeight: weight, color: text, height: 1.3, letterSpacing: -0.3);
 
+    // Four sizes only: 28 display, 18 section, 14 body, 12 caption.
     final textTheme = TextTheme(
-      headlineMedium: heading(26, FontWeight.w700),
-      titleLarge: heading(20, FontWeight.w700),
-      titleMedium: heading(16, FontWeight.w600),
-      bodyLarge: body(16, FontWeight.w400),
+      headlineMedium: heading(28, FontWeight.w700),
+      titleLarge: heading(18, FontWeight.w700),
+      titleMedium: heading(14, FontWeight.w600),
+      bodyLarge: body(14, FontWeight.w400),
       bodyMedium: body(14, FontWeight.w400),
       bodySmall: body(12, FontWeight.w400, height: 1.4),
-      labelLarge: body(15, FontWeight.w700),
+      labelLarge: body(14, FontWeight.w700),
     );
 
     return ThemeData(
