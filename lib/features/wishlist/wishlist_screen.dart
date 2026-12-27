@@ -41,7 +41,7 @@ class WishlistScreen extends ConsumerWidget {
                         final cols = w < 600 ? 2 : (w < 900 ? 3 : 4);
                         const gap = 12.0;
                         final itemWidth = (w - 32 - gap * (cols - 1)) / cols;
-                        final infoHeight = 150 * MediaQuery.textScalerOf(context).scale(14) / 14;
+                        final infoHeight = 180 * MediaQuery.textScalerOf(context).scale(14) / 14;
                         return GridView.builder(
                           padding: const EdgeInsets.all(16),
                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

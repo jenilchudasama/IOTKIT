@@ -142,7 +142,6 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          const Positioned.fill(child: DotGrid()),
           SafeArea(
             child: ContentWidth(
               maxWidth: 480,

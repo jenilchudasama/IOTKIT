@@ -57,6 +57,27 @@ class AccountRepository {
     return _client.auth.updateUser(UserAttributes(password: password));
   }
 
+  /// The address saved at an earlier checkout, or null.
+  Future<Map<String, dynamic>?> fetchDefaultAddress() async {
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) return null;
+    return _client
+        .from('addresses')
+        .select('full_name, phone, line1, line2, city, state, pin')
+        .eq('user_id', uid)
+        .eq('is_default', true)
+        .maybeSingle();
+  }
+
+  /// Keeps one default address per customer. Replaces the earlier one.
+  /// shortcut: delete then insert is two calls, not atomic; add a unique index and upsert if this ever races.
+  Future<void> saveDefaultAddress(Map<String, dynamic> address) async {
+    final uid = _client.auth.currentUser?.id;
+    if (uid == null) return;
+    await _client.from('addresses').delete().eq('user_id', uid).eq('is_default', true);
+    await _client.from('addresses').insert({...address, 'user_id': uid, 'is_default': true});
+  }
+
   Future<void> signOut() => _client.auth.signOut();
 
   /// Calls the delete-account Edge Function, then clears the local session.

@@ -42,8 +42,8 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
     if (picked.isNotEmpty) setState(() => _photos.addAll(picked));
   }
 
-  Future<void> _pickVideo() async {
-    final file = await ImagePicker().pickVideo(source: ImageSource.camera, maxDuration: const Duration(minutes: 10));
+  Future<void> _pickVideo(ImageSource source) async {
+    final file = await ImagePicker().pickVideo(source: source, maxDuration: const Duration(minutes: 10));
     if (file == null) return;
     final size = await File(file.path).length();
     if (size > _maxVideoBytes) {
@@ -106,17 +106,17 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Report an incorrect product', style: theme.textTheme.titleLarge),
+            Text('Report a problem with your order', style: theme.textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
-              'Only for a product different from the one you ordered. Report within 48 hours of delivery. Keep the product in its original condition.',
+              'Wrong, damaged or not good product, or any other reason. Report within 48 hours of delivery. Keep the product in its original condition.',
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _reason,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'What did you receive instead?'),
+              decoration: const InputDecoration(labelText: 'Describe the problem'),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -126,9 +126,15 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
-              onPressed: _busy ? null : _pickVideo,
+              onPressed: _busy ? null : () => _pickVideo(ImageSource.camera),
               icon: const Icon(Icons.videocam_outlined),
-              label: Text(_video == null ? 'Record unboxing video' : 'Video added. Replace'),
+              label: Text(_video == null ? 'Record unboxing video' : 'Video added. Record again'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : () => _pickVideo(ImageSource.gallery),
+              icon: const Icon(Icons.video_library_outlined),
+              label: const Text('Choose video from gallery'),
             ),
             const SizedBox(height: 4),
             Text(

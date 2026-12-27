@@ -67,6 +67,33 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
   }
   bool _busy = false;
   bool _agreed = false;
+  bool _saveAddress = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _prefill();
+  }
+
+  /// Fills the form from the address saved at an earlier checkout.
+  Future<void> _prefill() async {
+    try {
+      final saved = await ref.read(accountRepositoryProvider).fetchDefaultAddress();
+      if (saved == null || !mounted) return;
+      String v(String k) => (saved[k] ?? '').toString();
+      setState(() {
+        _name.text = v('full_name');
+        _phone.text = v('phone');
+        _line1.text = v('line1');
+        _line2.text = v('line2');
+        _city.text = v('city');
+        _state.text = v('state');
+        _pin.text = v('pin');
+      });
+    } catch (e, s) {
+      logError('load saved address', e, s);
+    }
+  }
 
   @override
   void dispose() {
@@ -85,20 +112,28 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
       return;
     }
     setState(() => _busy = true);
+    final Map<String, dynamic> address = {
+      'full_name': _name.text.trim(),
+      'phone': _phone.text.trim(),
+      'line1': _line1.text.trim(),
+      'line2': _line2.text.trim(),
+      'city': _city.text.trim(),
+      'state': _state.text.trim(),
+      'pin': _pin.text.trim(),
+    };
     try {
       final id = await ref.read(orderRepositoryProvider).placeOrder(
         lines: [for (final l in lines) (productId: l.product.id, qty: l.qty)],
-        address: {
-          'full_name': _name.text.trim(),
-          'phone': _phone.text.trim(),
-          'line1': _line1.text.trim(),
-          'line2': _line2.text.trim(),
-          'city': _city.text.trim(),
-          'state': _state.text.trim(),
-          'pin': _pin.text.trim(),
-        },
+        address: address,
         policyVersion: policyVersion,
       );
+      if (_saveAddress) {
+        try {
+          await ref.read(accountRepositoryProvider).saveDefaultAddress(address);
+        } catch (e, s) {
+          logError('save address', e, s);
+        }
+      }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Order placed. Reference ${id.substring(0, 8).toUpperCase()}')),
@@ -201,6 +236,13 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                         ],
                       ],
                     ),
+                  ),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: _saveAddress,
+                    onChanged: (v) => setState(() => _saveAddress = v ?? false),
+                    title: const Text('Save this address for next time'),
                   ),
                   const SizedBox(height: 24),
                   Text('Order summary', style: theme.textTheme.titleMedium),

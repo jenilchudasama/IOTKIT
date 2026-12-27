@@ -135,7 +135,6 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          const Positioned.fill(child: DotGrid()),
           SafeArea(
             child: ContentWidth(
               maxWidth: 480,
