@@ -23,7 +23,7 @@ class AppTheme {
         text: AppColors.nightInk,
         surface: AppColors.nightSurface,
         divider: AppColors.nightDivider,
-        primary: AppColors.amber,
+        primary: AppColors.coral,
         secondary: AppColors.aqua,
       );
 
@@ -51,11 +51,11 @@ class AppTheme {
       outlineVariant: divider,
     );
 
-    // Bricolage Grotesque for display, Instrument Sans for reading text.
+    // Inter everywhere, as in the Stitch design.
     TextStyle body(double size, FontWeight weight, {double height = 1.45}) =>
-        GoogleFonts.instrumentSans(fontSize: size, fontWeight: weight, color: text, height: height);
+        GoogleFonts.inter(fontSize: size, fontWeight: weight, color: text, height: height);
     TextStyle heading(double size, FontWeight weight) =>
-        GoogleFonts.bricolageGrotesque(fontSize: size, fontWeight: weight, color: text, height: 1.15, letterSpacing: -0.3);
+        GoogleFonts.inter(fontSize: size, fontWeight: weight, color: text, height: 1.3, letterSpacing: -0.3);
 
     final textTheme = TextTheme(
       headlineMedium: heading(26, FontWeight.w700),
@@ -88,8 +88,8 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: divider.withValues(alpha: 0.7)),
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: divider),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(

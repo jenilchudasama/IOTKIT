@@ -3,10 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../core/theme/app_colors.dart';
 
-/// IOT KIT mark: a K drawn as copper PCB traces, with solder pads at the joints.
-/// Ink-green tile, flat colour, no gradient. Readable at 48 px.
+/// IOT KIT logo from the Stitch export, shown as a rounded tile.
 class BrandMark extends StatelessWidget {
   const BrandMark({super.key, this.size = 64});
 
@@ -48,7 +46,7 @@ class IotKitLockup extends StatelessWidget {
           children: [
             Text(
               'IOT KIT',
-              style: GoogleFonts.bricolageGrotesque(
+              style: GoogleFonts.inter(
                 fontSize: markSize * 0.42,
                 fontWeight: FontWeight.w800,
                 letterSpacing: markSize * 0.02,
@@ -66,42 +64,6 @@ class IotKitLockup extends StatelessWidget {
       ],
     );
   }
-}
-
-/// Faint dot grid behind auth screens. Drawn once; costs nothing per frame.
-class DotGrid extends StatelessWidget {
-  const DotGrid({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return RepaintBoundary(
-      child: CustomPaint(
-        painter: _DotGridPainter(color: (isDark ? AppColors.nightInk : AppColors.coral).withValues(alpha: 0.08)),
-        size: Size.infinite,
-      ),
-    );
-  }
-}
-
-class _DotGridPainter extends CustomPainter {
-  _DotGridPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
-    const step = 22.0;
-    for (var x = step / 2; x < size.width; x += step) {
-      for (var y = step / 2; y < size.height; y += step) {
-        canvas.drawCircle(Offset(x, y), 1.4, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _DotGridPainter old) => old.color != color;
 }
 
 /// Google "G" drawn from its four brand colours. For store builds, swap in the
@@ -149,7 +111,7 @@ class Wordmark extends StatelessWidget {
     final theme = Theme.of(context);
     return Text(
       'IOT KIT',
-      style: GoogleFonts.bricolageGrotesque(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2.4, color: theme.colorScheme.onSurface),
+      style: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: 2.4, color: theme.colorScheme.onSurface),
     );
   }
 }

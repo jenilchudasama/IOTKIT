@@ -136,7 +136,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   final cols = w < 600 ? 2 : (w < 900 ? 3 : 4);
                   final itemWidth = (w - gap * (cols - 1)) / cols;
                   // Image is square; the info block grows with the text scale.
-                  final infoHeight = 150 * MediaQuery.textScalerOf(context).scale(14) / 14;
+                  final infoHeight = 180 * MediaQuery.textScalerOf(context).scale(14) / 14;
                   return SliverGrid(
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: cols,
